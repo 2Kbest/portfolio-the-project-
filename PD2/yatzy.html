@@ -118,6 +118,78 @@
             </ul>
         </section>
 
+                <!-- Section 4: The code - what each file does, plus a code sample -->
+        <section>
+            <h2>The code</h2>
+            <p class="intro">The project has five JavaScript files. Four run on the server and one runs in the browser.</p>
+
+            <div class="cards">
+                <!-- Card: server.js -->
+                <article class="card">
+                    <div class="card-body">
+                        <h3>server.js</h3>
+                        <ul class="tags">
+                            <li>Server</li>
+                        </ul>
+                        <p>Starts Express on port 3000, sends the page from the public folder, and holds the 6 API routes. It keeps one game in memory.</p>
+                    </div>
+                </article>
+
+                <!-- Card: yatzyGame.js -->
+                <article class="card">
+                    <div class="card-body">
+                        <h3>yatzyGame.js</h3>
+                        <ul class="tags">
+                            <li>Server</li>
+                        </ul>
+                        <p>The game itself: 15 turns, 3 rolls per turn, holding dice, scoring a box and ending the game. Its getState() method packs everything into one object for the server to send as JSON.</p>
+                    </div>
+                </article>
+
+                <!-- Card: yatzyEngine.js -->
+                <article class="card">
+                    <div class="card-body">
+                        <h3>yatzyEngine.js</h3>
+                        <ul class="tags">
+                            <li>Server</li>
+                        </ul>
+                        <p>The scoring rules. It counts how many of each face the dice show, then works out the points for each box in the scorecard.</p>
+                    </div>
+                </article>
+
+                <!-- Card: dice.js -->
+                <article class="card">
+                    <div class="card-body">
+                        <h3>dice.js</h3>
+                        <ul class="tags">
+                            <li>Server</li>
+                        </ul>
+                        <p>Five dice: their values and which ones are held. A roll only changes the dice that aren't held.</p>
+                    </div>
+                </article>
+
+                <!-- Card: main.js -->
+                <article class="card">
+                    <div class="card-body">
+                        <h3>main.js</h3>
+                        <ul class="tags">
+                            <li>Browser</li>
+                        </ul>
+                        <p>The client. It sends requests with fetch, draws the dice and scorecard from the game state, and shows the server's error messages.</p>
+                    </div>
+                </article>
+            </div>
+
+            <p>Each class file ends with <code>module.exports</code>, and server.js loads them with <code>require()</code>. This works like an import in Java. Here is the route that rolls the dice:</p>
+
+<pre><code>app.post('/api/roll', function (req, res) {
+    if (!game.roll()) {
+        return res.status(400).json({ error: 'Cannot roll: no rolls left, or the game is over.' });
+    }
+    res.json(game.getState());
+});</code></pre>
+        </section>
+
     </main>
 
     <footer class="footer">
