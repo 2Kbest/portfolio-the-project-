@@ -385,6 +385,18 @@ li ul {
     color: #fff;
 }
 
+/* ===== Yatzy page (added for PD2) ===== */
+/* Big screenshot of the game, framed like a card */
+.screenshot {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 16px 0;
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--main);
+    border-radius: 6px;
+}
+
 /* ===== Phones and small screens ===== */
 @media (max-width: 700px) {
     body {
