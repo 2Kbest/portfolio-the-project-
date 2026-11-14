@@ -59,6 +59,65 @@
             </div>
         </section>
 
+        <!-- Section 2: Features - what a player can do -->
+        <section>
+            <h2>Features</h2>
+            <ul>
+                <li>Roll five dice up to 3 times per turn.</li>
+                <li>Click a die to hold it. Held dice turn gold and keep their value on the next roll.</li>
+                <li>After each roll, the scorecard shows how many points each open box would score.</li>
+                <li>Pick a box and end the turn. The game lasts 15 turns, then shows the final score.</li>
+                <li>Upper section total with a bonus for reaching 63 points.</li>
+                <li>End the game early, or start a new game at any time.</li>
+                <li>The game is saved on the server, so refreshing the page keeps your game.</li>
+                <li>Clear messages when a move isn't allowed, or when the server can't be reached.</li>
+            </ul>
+        </section>
+
+                <!-- Section 3: How it's built - Assignment 1 vs Assignment 2 -->
+        <section>
+            <h2>How it's built</h2>
+            <p class="intro">The game was built in two steps. Assignment 1 ran everything in the browser. Assignment 2 split it into a client (the page) and a server (the game).</p>
+
+            <div class="cards">
+                <!-- Card: Assignment 1 -->
+                <article class="card">
+                    <div class="card-body">
+                        <h3>Assignment 1: all in the browser</h3>
+                        <ul class="tags">
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>JavaScript</li>
+                        </ul>
+                        <p>Three JavaScript classes ran the game inside the page: Dice, YatzyEngine and YatzyGame. The file main.js connected them to the buttons and the scorecard. Refreshing the page lost the game.</p>
+                    </div>
+                </article>
+
+                <!-- Card: Assignment 2 -->
+                <article class="card">
+                    <div class="card-body">
+                        <h3>Assignment 2: client and server</h3>
+                        <ul class="tags">
+                            <li>Node.js</li>
+                            <li>Express</li>
+                            <li>fetch</li>
+                            <li>JSON</li>
+                        </ul>
+                        <p>I moved the three classes to a Node.js server. Express sends the page to the browser and answers the API requests. The page has no game rules anymore: it sends a request, gets the game state back as JSON, and redraws the dice and scorecard.</p>
+                    </div>
+                </article>
+            </div>
+
+            <p><strong>What happens when you click "Roll dice":</strong></p>
+            <ul>
+                <li>main.js uses fetch to send <code>POST /api/roll</code> to the server.</li>
+                <li>Express runs the matching route in server.js, which calls <code>game.roll()</code>.</li>
+                <li>If rolling isn't allowed (no rolls left, or the game is over), the server answers with status 400 and an error message.</li>
+                <li>Otherwise it answers with status 200 and the whole game state as JSON: the dice, the held dice, rolls left, the scores and the previews.</li>
+                <li>main.js saves that state and redraws the page.</li>
+            </ul>
+        </section>
+
     </main>
 
     <footer class="footer">
