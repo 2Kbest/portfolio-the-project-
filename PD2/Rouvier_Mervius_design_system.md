@@ -84,3 +84,30 @@ All colors are stored as CSS variables in `:root` at the top of `styles.css`, so
 - The resume's two columns stack into one.
 - Cards stack into a single column automatically.
 - Heading font sizes get slightly smaller.
+
+
+## Changes for Project Deliverable 2
+
+For Deliverable 2, I added a Yatzy project page (`yatzy.html`) and an "Other technologies I learned" section on the Projects page. Both reuse the existing design system: the same colours, fonts, header, nav, footer, cards, tags and buttons.
+
+I added 3 new styles to `styles.css`. They only use the colours that were already in the design system.
+
+### 1. Screenshot (`.screenshot`)
+- Used for the large game screenshot on the Yatzy page.
+- Full width of the page, keeps its shape (`height: auto`).
+- Framed like a card: thin `--line` border, 4px `--main` (teal) top border, 6px rounded corners.
+
+### 2. Code (`code` and `pre`)
+- `code`: small pieces of code inside a sentence. Monospace font (Consolas), `--shade` background, 3px rounded corners.
+- `pre`: code blocks. `--shade` background with a 4px `--main` (teal) bar on the left, like the tags.
+- Code blocks scroll sideways on small screens (`overflow-x: auto`), so long lines don't break the layout.
+
+### 3. Table (`.table-wrap`, `table`, `th`, `td`)
+- Used for the API endpoints table on the Yatzy page.
+- Header row uses `--main-dark`, the same colour as the nav and footer, with white text.
+- Every second row uses `--shade` (zebra stripes), so rows are easy to follow.
+- Cells are separated by a 1px `--line` border.
+- The table sits in `.table-wrap`, which scrolls sideways on small screens.
+
+### Other changes
+- The Yatzy card on the Projects page now shows the game screenshot and a "Read more" button that links to `yatzy.html`.
