@@ -422,6 +422,47 @@ pre code {
     padding: 0;
 }
 
+/* Endpoint table: the wrapper scrolls sideways on small screens */
+.table-wrap {
+    overflow-x: auto;
+    margin: 12px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+caption {
+    text-align: left;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+th,
+td {
+    text-align: left;
+    vertical-align: top;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+/* Header row uses the same dark teal as the nav and footer */
+th {
+    background: var(--main-dark);
+    color: #fff;
+}
+
+/* Every second row gets the light shade, to make rows easy to follow */
+tbody tr:nth-child(even) {
+    background: var(--shade);
+}
+
+/* Keep endpoints like /api/dice/:index/hold on one line */
+td code {
+    white-space: nowrap;
+}
+
 /* ===== Phones and small screens ===== */
 @media (max-width: 700px) {
     body {

@@ -190,6 +190,72 @@
 });</code></pre>
         </section>
 
+                <!-- Section 5: API endpoints - the 6 routes in server.js -->
+        <section>
+            <h2>API endpoints</h2>
+            <p class="intro">Every endpoint answers with status 200 and the full game state as JSON. When a move isn't allowed, it answers with status 400 and an error message instead.</p>
+
+            <!-- The wrapper lets the table scroll sideways on phones -->
+            <div class="table-wrap">
+                <table>
+                    <caption>The 6 endpoints in server.js</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Method</th>
+                            <th scope="col">Endpoint</th>
+                            <th scope="col">What it does</th>
+                            <th scope="col">Answers 400 when</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>GET</td>
+                            <td><code>/api/game</code></td>
+                            <td>Gets the current game.</td>
+                            <td>Never</td>
+                        </tr>
+                        <tr>
+                            <td>POST</td>
+                            <td><code>/api/roll</code></td>
+                            <td>Rolls the dice that aren't held.</td>
+                            <td>No rolls left, or the game is over</td>
+                        </tr>
+                        <tr>
+                            <td>PUT</td>
+                            <td><code>/api/dice/:index/hold</code></td>
+                            <td>Holds or releases one die (index 0 to 4).</td>
+                            <td>No roll yet, or the index isn't 0 to 4</td>
+                        </tr>
+                        <tr>
+                            <td>POST</td>
+                            <td><code>/api/score</code></td>
+                            <td>Scores the chosen box and ends the turn.</td>
+                            <td>No roll yet, or the box is already used</td>
+                        </tr>
+                        <tr>
+                            <td>POST</td>
+                            <td><code>/api/end-game</code></td>
+                            <td>Ends the game early.</td>
+                            <td>The game is already over</td>
+                        </tr>
+                        <tr>
+                            <td>DELETE</td>
+                            <td><code>/api/game</code></td>
+                            <td>Throws away the game and starts a new one.</td>
+                            <td>Never</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>To score a box, the page sends the box name in the request body as JSON:</p>
+
+<pre><code>POST /api/score
+Content-Type: application/json
+
+{ "category": "chance" }</code></pre>
+        </section>
+
     </main>
 
     <footer class="footer">
