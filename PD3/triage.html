@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rouvier Mervius | Hospital Triage App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page" id="top">
+
+    <!-- Header: contact panel, photo, name -->
+    <header class="header">
+        <ul class="contact">
+            <li><span class="icon" aria-hidden="true">&#8962;</span>Gatineau, Quebec</li>
+            <li><span class="icon" aria-hidden="true">&#9993;</span><a href="mailto:rouvier.mervius@yahoo.com">rouvier.mervius@yahoo.com</a></li>
+            <li><span class="icon" aria-hidden="true">&#9742;</span><a href="tel:+18196290567">819-629-0567</a></li>
+            <li><span class="icon" aria-hidden="true">in</span><a href="https://www.linkedin.com/in/rouvier-mervius" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+
+        <div class="photo">
+            <img src="photo.jpg" alt="Rouvier Mervius">
+        </div>
+
+        <div class="name-block">
+            <h1>Rouvier Mervius</h1>
+            <p>IT Professional</p>
+        </div>
+    </header>
+
+    <nav class="nav" aria-label="Main">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="resume.html">Resume</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="https://github.com/2Kbest">GitHub</a></li>
+        </ul>
+    </nav>
+    <main class="content">
+
+        <!-- Section 1: Overview - what the app is, with a screenshot -->
+        <section>
+            <h2>Hospital Triage App</h2>
+            <ul class="tags">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+                <li>Node.js</li>
+                <li>Express</li>
+                <li>PostgreSQL</li>
+                <li>REST API</li>
+            </ul>
+            <p class="intro">An emergency room triage app, built for CST3106 at Algonquin College (Assignment 3). Patients check themselves in and can see how much time remains before they see a healthcare provider. The triage nurse sets each patient's priority level and estimated wait, and manages the queue. All data is stored in a PostgreSQL database.</p>
+
+            <img class="screenshot" src="triage.png" alt="The triage nurse page: new check-ins waiting for triage, and the queue sorted by priority level with the time remaining for each patient">
+
+            <div class="btn-row">
+                <a class="btn" href="https://github.com/2Kbest/emergency-waitlist" target="_blank" rel="noopener">View the code on GitHub</a>
+                <a class="btn btn-outline" href="projects.html">Back to Projects</a>
+            </div>
+        </section>
+
+        <!-- Section 2: Features - what patients and the nurse can do -->
+        <section>
+            <h2>Features</h2>
+
+            <div class="cards">
+                <!-- Card: patient side -->
+                <article class="card">
+                    <div class="card-body">
+                        <h3>For patients</h3>
+                        <ul class="tags">
+                            <li>User pages</li>
+                        </ul>
+                        <ul>
+                            <li>Check in with name, date of birth, health card number, chief complaint, and pain level from 1 to 10.</li>
+                            <li>Chief complaints come from a grouped list, so the data stays consistent.</li>
+                            <li>Get a unique 3-letter code after checking in.</li>
+                            <li>Log in again with name and code to see the time remaining before seeing a provider, as hours and minutes.</li>
+                            <li>Clear messages for missing fields, "waiting for triage," and "you should be called soon."</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- Card: nurse side -->
+                <article class="card">
+                    <div class="card-body">
+                        <h3>For the triage nurse</h3>
+                        <ul class="tags">
+                            <li>Admin page</li>
+                        </ul>
+                        <ul>
+                            <li>See new check-ins with each patient's age, complaint, and pain level.</li>
+                            <li>Triage a patient: set a priority level (1 is the most urgent) and an estimated wait.</li>
+                            <li>See the queue sorted by priority level, then by arrival time.</li>
+                            <li>Bump a patient up or down, or add or remove an hour from their estimate.</li>
+                            <li>Mark a patient as seen to remove them from the queue.</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Section 3: How it's built - client, server, database -->
+        <section>
+            <h2>How it's built</h2>
+            <p class="intro">The app has three parts. The browser shows the pages, the Node.js server handles the requests, and PostgreSQL stores the patients.</p>
+
+            <div class="cards">
+                <!-- Card: client -->
+                <article class="card">
+                    <div class="card-body">
+                        <h3>Client: the pages</h3>
+                        <ul class="tags">
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>JavaScript</li>
+                            <li>fetch</li>
+                        </ul>
+                        <p>Three pages: check-in, check my wait, and the nurse's admin page. Each has its own JavaScript file that sends requests with fetch and updates the page from the JSON the server returns. The styles follow the Hospital Triage design system I wrote in Lab 10.</p>
+                    </div>
+                </article>
+
+                <!-- Card: server -->
+                <article class="card">
+                    <div class="card-body">
+                        <h3>Server: Node.js and Express</h3>
+                        <ul class="tags">
+                            <li>Node.js</li>
+                            <li>Express</li>
+                            <li>pg</li>
+                        </ul>
+                        <p>server.js serves the pages from the public folder and holds 7 API routes. It connects to PostgreSQL with the pg module through a connection pool. The database password is read from an environment variable, so it is never stored in the code.</p>
+                    </div>
+                </article>
+
+                <!-- Card: database -->
+                <article class="card">
+                    <div class="card-body">
+                        <h3>Database: PostgreSQL</h3>
+                        <ul class="tags">
+                            <li>PostgreSQL</li>
+                            <li>SQL</li>
+                        </ul>
+                        <p>Three tables: Patients, Priorities, and Rooms. Unlike my Yatzy server, which kept the game in memory, the data is saved to disk, so it is still there after the server restarts.</p>
+                    </div>
+                </article>
+            </div>
+
+            <p><strong>What happens when a patient checks their wait:</strong></p>
+            <ul>
+                <li>wait.js uses fetch to send <code>POST /api/wait</code> with the patient's name and code.</li>
+                <li>Express runs the matching route in server.js, which looks up the patient in PostgreSQL.</li>
+                <li>If no patient matches, the server answers with status 404 and a message.</li>
+                <li>Otherwise PostgreSQL calculates the time remaining: the nurse's estimate minus the minutes since the patient arrived.</li>
+                <li>The server sends it back as JSON, and wait.js shows it as hours and minutes, like 07:50.</li>
+            </ul>
+        </section>
+        
+        <!-- Section 4: The database - tables and design decisions -->
+        <section>
+            <h2>The database</h2>
+            <p class="intro">I designed the database in Lab 11 (written plan and entity-relationship diagram) and built it in PostgreSQL in Lab 12. After my Lab 11 and 12 demos, I updated the design based on my professor's feedback.</p>
+
+            <div class="cards">
+                <!-- Card: Patients table -->
+                <article class="card">
+                    <div class="card-body">
+                        <h3>Patients</h3>
+                        <ul class="tags">
+                            <li>Main table</li>
+                        </ul>
+                        <p>Each patient who checks in: name, date of birth, health card number, unique 3-letter code, chief complaint, pain

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rouvier Mervius | Projects</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page" id="top">
+
+    <!-- Header: contact panel, photo, name -->
+    <header class="header">
+        <ul class="contact">
+            <li><span class="icon" aria-hidden="true">&#8962;</span>Gatineau, Quebec</li>
+            <li><span class="icon" aria-hidden="true">&#9993;</span><a href="mailto:rouvier.mervius@yahoo.com">rouvier.mervius@yahoo.com</a></li>
+            <li><span class="icon" aria-hidden="true">&#9742;</span><a href="tel:+18196290567">819-629-0567</a></li>
+            <li><span class="icon" aria-hidden="true">in</span><a href="https://www.linkedin.com/in/rouvier-mervius" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+
+        <div class="photo">
+            <img src="photo.jpg" alt="Rouvier Mervius">
+        </div>
+
+        <div class="name-block">
+            <h1>Rouvier Mervius</h1>
+            <p>IT Professional</p>
+        </div>
+    </header>
+
+    <nav class="nav" aria-label="Main">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="resume.html">Resume</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="https://github.com/2Kbest">GitHub</a></li>
+        </ul>
+    </nav>
+    <main class="content">
+
+        <!-- Section 1: Overview - what the game is, with a screenshot -->
+        <section>
+            <h2>Yatzy Game</h2>
+            <ul class="tags">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+                <li>Node.js</li>
+                <li>Express</li>
+                <li>REST API</li>
+            </ul>
+            <p class="intro">A single-player version of the classic dice game, built for CST3106 at Algonquin College. In Assignment 1, the whole game ran in the browser. In Assignment 2, I moved the game to a Node.js and Express server, and the page now plays through an API.</p>
+
+            <img class="screenshot" src="yatzy.png" alt="The Yatzy game: five dice with two held, and the scorecard showing the points each box would score">
+
+            <div class="btn-row">
+                <a class="btn" href="https://github.com/2Kbest/yatzy-Assignments-1-and-2-/tree/asg2/assignment2" target="_blank" rel="noopener">View the code on GitHub</a>
+                <a class="btn btn-outline" href="projects.html">Back to Projects</a>
+            </div>
+        </section>
+
+        <!-- Section 2: Features - what a player can do -->
+        <section>
+            <h2>Features</h2>
+            <ul>
+                <li>Roll five dice up to 3 times per turn.</li>
+                <li>Click a die to hold it. Held dice turn gold and keep their value on the next roll.</li>
+                <li>After each roll, the scorecard shows how many points each open box would score.</li>
+                <li>Pick a box and end the turn. The game lasts 15 turns, then shows the final score.</li>
+                <li>Upper section total with a bonus for reaching 63 points.</li>
+                <li>End the game early, or start a new game at any time.</li>
+                <li>The game is saved on the server, so refreshing the page keeps your game.</li>
+                <li>Clear messages when a move isn't allowed, or when the server can't be reached.</li>
+            </ul>
+        </section>
+
+                <!-- Section 3: How it's built - Assignment 1 vs Assignment 2 -->
+        <section>
+            <h2>How it's built</h2>
+            <p class="intro">The game was built in two steps. Assignment 1 ran everything in the browser. Assignment 2 split it into a client (the page) and a server (the game).</p>
+
+            <div class="cards">
+                <!-- Card: Assignment 1 -->
+                <article class="card">
+                    <div class="card-body">
+                        <h3>Assignment 1: all in the browser</h3>
+                        <ul class="tags">
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>JavaScript</li>
+                        </ul>
+                        <p>Three JavaScript classes ran the game inside the page: Dice, YatzyEngine and YatzyGame. The file main.js connected them to the buttons and the scorecard. Refreshing the page lost the game.</p>
+                    </div>
+                </article>
+
+                <!-- Card: Assignment 2 -->
+                <article class="card">
+                    <div class="card-body">
+                        <h3>Assignment 2: client and server</h3>
+                        <ul class="tags">
+                            <li>Node.js</li>
+                            <li>Express</li>
+                            <li>fetch</li>
+                            <li>JSON</li>
+                        </ul>
+                        <p>I moved the three classes to a Node.js server. Express sends the page to the browser and answers the API requests. The page has no game rules anymore: it sends a request, gets the game state back as JSON, and redraws the dice and scorecard.</p>
+                    </div>
+                </article>
+            </div>
+
+            <p><strong>What happens when you click "Roll dice":</strong></p>
+            <ul>
+                <li>main.js uses fetch to send <code>POST /api/roll</code> to the server.</li>
+                <li>Express runs the matching route in server.js, which calls <code>game.roll()</code>.</li>
+                <li>If rolling isn't allowed (no rolls left, or the game is over), the server answers with status 400 and an error message.</li>
+                <li>Otherwise it answers with status 200 and the whole game state as JSON: the dice, the held dice, rolls left, the scores and the previews.</li>
+                <li>main.js saves that state and redraws the page.</li>
+            </ul>
+        </section>
+
+                <!-- Section 4: The code - what each file does, plus a code sample -->
+        <section>
+            <h2>The code</h2>
+            <p class="intro">The project has five JavaScript files. Four run on the server and one runs in the browser.</p>
+
+            <div class="cards">
+                <!-- Card: server.js -->
+                <article class="card">
+                    <div class="card-body">
+                        <h3>server.js</h3>
+                        <ul class="tags">
+                            <li>Server</li>
+                        </ul>
+                        <p>Starts Express on port 3000, sends the page from the public folder, and holds the 6 API routes. It keeps one game in memory.</p>
+                    </div>
+                </article>
+
+                <!-- Card: yatzyGame.js -->
+                <article class="card">
+                    <div class="card-body">
+                        <h3>yatzyGame.js</h3>
+                        <ul class="tags">
+                            <li>Server</li>
+                        </ul>
+                        <p>The game itself: 15 turns, 3 rolls per turn, holding dice, scoring a box and ending the game. Its getState() method packs everything into one object for the server to send as JSON.</p>
+                    </div>
+                </article>
+
+                <!-- Card: yatzyEngine.js -->
+                <article class="card">
+                    <div class="card-body">
+                        <h3>yatzyEngine.js</h3>
+                        <ul class="tags">
+                            <li>Server</li>
+                        </ul>
+                        <p>The scoring rules. It counts how many of each face the dice show, then works out the points for each box in the scorecard.</p>
+                    </div>
+                </article>
+
+                <!-- Card: dice.js -->
+                <article class="card">
+                    <div class="card-body">
+                        <h3>dice.js</h3>
+                        <ul class="tags">
+                            <li>Server</li>
+                        </ul>
+                        <p>Five dice: their values and which ones are held. A roll only changes the dice that aren't held.</p>
+                    </div>
+                </article>
+
+                <!-- Card: main.js -->
+                <article class="card">
+                    <div class="card-body">
+                        <h3>main.js</h3>
+                        <ul class="tags">
+                            <li>Browser</li>
+                        </ul>
+                        <p>The client. It sends requests with fetch, draws the dice and scorecard from the game state, and shows the server's error messages.</p>
+                    </div>
+                </article>
+            </div>
+
+            <p>Each class file ends with <code>module.exports</code>, and server.js loads them with <code>require()</code>. This works like an import in Java. Here is the route that rolls the dice:</p>
+
+<pre><code>app.post('/api/roll', function (req, res) {
+    if (!game.roll()) {
+        return res.status(400).json({ error: 'Cannot roll: no rolls left, or the game is over.' });
+    }
+    res.json(game.getState());
+});</code></pre>
+        </section>
+
+                <!-- Section 5: API endpoints - the 6 routes in server.js -->
+        <section>
+            <h2>API endpoints</h2>
+            <p class="intro">Every endpoint answers with status 200 and the full game state as JSON. When a move isn't allowed, it answers with status 400 and an error message instead.</p>
+
+            <!-- The wrapper lets the table scroll sideways on phones -->
+            <div class="table-wrap">
+                <table>
+                    <caption>The 6 endpoints in server.js</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Method</th>
+                            <th scope="col">Endpoint</th>
+                            <th scope="col">What it does</th>
+                            <th scope="col">Answers 400 when</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>GET</td>
+                            <td><code>/api/game</code></td>
+                            <td>Gets the current game.</td>
+                            <td>Never</td>
+                        </tr>
+                        <tr>
+                            <td>POST</td>
+                            <td><code>/api/roll</code></td>
+                            <td>Rolls the dice that aren't held.</td>
+                            <td>No rolls left, or the game is over</td>
+                        </tr>
+                        <tr>
+                            <td>PUT</td>
+                            <td><code>/api/dice/:index/hold</code></td>
+                            <td>Holds or releases one die (index 0 to 4).</td>
+                            <td>No roll yet, or the index isn't 0 to 4</td>
+                        </tr>
+                        <tr>
+                            <td>POST</td>
+                            <td><code>/api/score</code></td>
+                            <td>Scores the chosen box and ends the turn.</td>
+                            <td>No roll yet, or the box is already used</td>
+                        </tr>
+                        <tr>
+                            <td>POST</td>
+                            <td><code>/api/end-game</code></td>
+                            <td>Ends the game early.</td>
+                            <td>The game is already over</td>
+                        </tr>
+                        <tr>
+                            <td>DELETE</td>
+                            <td><code>/api/game</code></td>
+                            <td>Throws away the game and starts a new one.</td>
+                            <td>Never</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>To score a box, the page sends the box name in the request body as JSON:</p>
+
+<pre><code>POST /api/score
+Content-Type: application/json
+
+{ "category": "chance" }</code></pre>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Rouvier Mervius | <a href="mailto:rouvier.mervius@yahoo.com">rouvier.mervius@yahoo.com</a></p>
+        <p><a href="#top">Back to top</a></p>
+    </footer>
+
+</div>
+</body>
+</html>
