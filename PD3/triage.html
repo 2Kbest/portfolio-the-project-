@@ -170,4 +170,167 @@
                         <ul class="tags">
                             <li>Main table</li>
                         </ul>
-                        <p>Each patient who checks in: name, date of birth, health card number, unique 3-letter code, chief complaint, pain
+                        <p>Each patient who checks in: name, date of birth, health card number, unique 3-letter code, chief complaint, pain level from 1 to 10, and arrival time, which the database fills in by itself. The priority level and estimated wait stay empty until the nurse triages the patient.</p>
+                    </div>
+                </article>
+
+                <!-- Card: Priorities table -->
+                <article class="card">
+                    <div class="card-body">
+                        <h3>Priorities</h3>
+                        <ul class="tags">
+                            <li>Lookup table</li>
+                        </ul>
+                        <p>The three priority levels: 1 is the most urgent. Each patient's priority level points to a row in this table with a foreign key.</p>
+                    </div>
+                </article>
+
+                <!-- Card: Rooms table -->
+                <article class="card">
+                    <div class="card-body">
+                        <h3>Rooms</h3>
+                        <ul class="tags">
+                            <li>Lookup table</li>
+                        </ul>
+                        <p>Treatment rooms, the doctor assigned to each, and whether the room is in use. Each patient can be linked to a room with a foreign key.</p>
+                    </div>
+                </article>
+            </div>
+
+            <p><strong>Design decisions from my professor's feedback:</strong></p>
+            <ul>
+                <li>The priority level is set by the triage nurse based on how severe the patient's condition is, not by the chief complaint alone. The same broken arm can be a different level for a child than for a healthy adult.</li>
+                <li>Each patient gets a unique 3-letter code, so they can log in with their name and code to follow their own wait.</li>
+                <li>The nurse can bump a patient up or down one level as their condition changes.</li>
+            </ul>
+
+            <p>PostgreSQL works out each patient's time remaining, in minutes, when the server asks for the list:</p>
+
+<pre><code>SELECT *,
+       estimated_wait
+         - FLOOR(EXTRACT(EPOCH FROM (LOCALTIMESTAMP - arrival_time)) / 60)
+         AS remaining
+FROM patients
+ORDER BY priority_id ASC NULLS FIRST, arrival_time ASC</code></pre>
+
+            <p>The queue shows patients who have not been triaged first, then level 1, 2 and 3, and the patient who arrived first goes first within the same level.</p>
+
+            <div class="btn-row">
+                <a class="btn btn-outline" href="https://github.com/2Kbest/cst3106_labs/blob/lab11/lab11/db.md" target="_blank" rel="noopener">See my Lab 11 database plan</a>
+            </div>
+        </section>
+
+        <!-- Section 5: API endpoints - the 7 routes in server.js -->
+        <section>
+            <h2>API endpoints</h2>
+            <p class="intro">Every endpoint answers with JSON. Each one runs its SQL with placeholders ($1, $2, ...) to prevent SQL injection, and answers with status 500 if the database fails.</p>
+
+            <!-- The wrapper lets the table scroll sideways on phones -->
+            <div class="table-wrap">
+                <table>
+                    <caption>The 7 endpoints in server.js</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Method</th>
+                            <th scope="col">Endpoint</th>
+                            <th scope="col">What it does</th>
+                            <th scope="col">Used by</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>GET</td>
+                            <td><code>/api/patients</code></td>
+                            <td>Gets every patient in queue order, with their age and minutes remaining.</td>
+                            <td>Admin page</td>
+                        </tr>
+                        <tr>
+                            <td>POST</td>
+                            <td><code>/api/patients</code></td>
+                            <td>Checks a patient in and answers with status 201 and their 3-letter code.</td>
+                            <td>Check-in page</td>
+                        </tr>
+                        <tr>
+                            <td>POST</td>
+                            <td><code>/api/wait</code></td>
+                            <td>Finds a patient by name and code and answers with the time remaining, or 404 if there is no match.</td>
+                            <td>Wait page</td>
+                        </tr>
+                        <tr>
+                            <td>PUT</td>
+                            <td><code>/api/patients/:id/triage</code></td>
+                            <td>Sets the priority level and the estimated wait.</td>
+                            <td>Admin page</td>
+                        </tr>
+                        <tr>
+                            <td>PUT</td>
+                            <td><code>/api/patients/:id/priority</code></td>
+                            <td>Bumps a patient up or down one level, kept between 1 and 3.</td>
+                            <td>Admin page</td>
+                        </tr>
+                        <tr>
+                            <td>PUT</td>
+                            <td><code>/api/patients/:id/estimate</code></td>
+                            <td>Adds or removes one hour from the estimate, never below 30 minutes.</td>
+                            <td>Admin page</td>
+                        </tr>
+                        <tr>
+                            <td>DELETE</td>
+                            <td><code>/api/patients/:id</code></td>
+                            <td>Removes a patient who has been seen.</td>
+                            <td>Admin page</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>To check their wait, the page sends the patient's name and code in the request body as JSON:</p>
+
+<pre><code>POST /api/wait
+Content-Type: application/json
+
+{ "name": "Sam Reid", "code": "MLP" }</code></pre>
+        </section>
+
+        <!-- Section 6: Highlights and challenges -->
+        <section>
+            <h2>Highlights and challenges</h2>
+
+            <div class="cards">
+                <!-- Card: highlights -->
+                <article class="card">
+                    <div class="card-body">
+                        <h3>Highlights</h3>
+                        <ul>
+                            <li>The pages use async/await with fetch, so patients and the nurse see updates without the page reloading.</li>
+                            <li>PostgreSQL does the time math, so the patient's wait page and the nurse's queue always agree.</li>
+                            <li>Forms are checked twice: the page lists anything missing before sending, and the server checks again.</li>
+                            <li>One click listener handles every button on the admin page, even after the tables are rebuilt.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- Card: challenges -->
+                <article class="card">
+                    <div class="card-body">
+                        <h3>Challenges</h3>
+                        <ul>
+                            <li>My Lab 12 server was still running on port 3000, so the new server couldn't start. I found it with netstat and stopped it.</li>
+                            <li>An "Unexpected token '&lt;'" error meant the page was calling a route the running server didn't have yet. Adding the route and restarting the server fixed it.</li>
+                            <li>Working out the time remaining: the database subtracts the minutes already waited from the nurse's estimate. When the estimate has passed, the patient sees 00:00 instead of a negative time, and the nurse sees "Due now."</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Rouvier Mervius | <a href="mailto:rouvier.mervius@yahoo.com">rouvier.mervius@yahoo.com</a></p>
+        <p><a href="#top">Back to top</a></p>
+    </footer>
+
+</div>
+</body>
+</html>
